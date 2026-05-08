@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SB TECH Password Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0a0a0b">
+    <link rel="shortcut icon" href="https://via.placeholder.com/32" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="bg-elements">
+        <div class="sphere sphere-1"></div>
+        <div class="sphere sphere-2"></div>
+        <div class="sphere sphere-3"></div>
+        <canvas id="matrix-canvas"></canvas>
+    </div>
+
+    <header>
+        <div class="logo">
+            <span class="tech-text">SB TECH</span>
+            <span class="sub-text">SECURE GEN</span>
+        </div>
+        <div class="header-actions">
+            <button id="install-btn" class="hidden">Install App</button>
+            <div class="theme-toggle" id="theme-toggle">
+                <div class="toggle-dot"></div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="glass-card" id="main-card">
+            <div class="password-display-container">
+                <div class="password-output" id="password-output">P@ssw0rd123</div>
+                <button class="copy-btn" id="copy-btn" aria-label="Copy password">
+                    <svg viewBox="0 0 24 24" width="24" height="24">
+                        <path fill="currentColor" d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+                    </svg>
+                    <span class="tooltip" id="copy-tooltip">Copied!</span>
+                </button>
+            </div>
+
+            <div class="strength-meter">
+                <div class="strength-bar" id="strength-bar"></div>
+                <span class="strength-text" id="strength-text">Strength: Moderate</span>
+            </div>
+
+            <div class="config-section">
+                <div class="config-item">
+                    <div class="label-row">
+                        <span>Password Length</span>
+                        <span id="length-val">16</span>
+                    </div>
+                    <input type="range" id="length-slider" min="8" max="64" value="16">
+                </div>
+
+                <div class="options-grid">
+                    <label class="toggle-item">
+                        <input type="checkbox" id="uppercase" checked>
+                        <span class="toggle-label">Uppercase</span>
+                    </label>
+                    <label class="toggle-item">
+                        <input type="checkbox" id="lowercase" checked>
+                        <span class="toggle-label">Lowercase</span>
+                    </label>
+                    <label class="toggle-item">
+                        <input type="checkbox" id="numbers" checked>
+                        <span class="toggle-label">Numbers</span>
+                    </label>
+                    <label class="toggle-item">
+                        <input type="checkbox" id="symbols" checked>
+                        <span class="toggle-label">Symbols</span>
+                    </label>
+                </div>
+
+                <button id="generate-btn" class="generate-btn">
+                    <span>GENERATE</span>
+                    <div class="btn-glitch"></div>
+                </button>
+            </div>
+        </div>
+
+        <aside class="history-card glass-card">
+            <h3>Recent History</h3>
+            <ul id="history-list">
+                <!-- History items injected here -->
+            </ul>
+        </aside>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 SB TECH SECURE. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js');
+            });
+        }
+    </script>
+</body>
+</html>

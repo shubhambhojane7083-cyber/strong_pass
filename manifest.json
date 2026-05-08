@@ -1,0 +1,21 @@
+{
+  "name": "SB TECH Password Generator",
+  "short_name": "SB TECH PW",
+  "description": "A premium futuristic password generator with cyberpunk aesthetics.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#0a0a0b",
+  "theme_color": "#00f3ff",
+  "icons": [
+    {
+      "src": "https://via.placeholder.com/192",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://via.placeholder.com/512",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
